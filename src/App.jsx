@@ -21,16 +21,15 @@ const App = () => {
         </div>
       </div>
 
-      {/* Center 3D Model Viewer - Full width on mobile, 2/3 on desktop */}
       <div className="w-full md:w-2/3 p-2 sm:p-4 md:p-6 flex items-center justify-center">
         <div className="bg-white border-2 border-dashed rounded-xl md:rounded-3xl w-full h-64 sm:h-80 md:h-full flex items-center justify-center text-gray-400 text-sm sm:text-base md:text-xl shadow-inner">
-        {/* <Canvas camera={{ position: [0, 0, 5], fov: 50 }} style={{ width: '100%', height: '100%' }}>
+        <Canvas camera={{ position: [0, 0, 5], fov: 50 }} style={{ width: '100%', height: '100%' }}>
           <ambientLight intensity={0.5} />
           <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
           <pointLight position={[-10, -10, -10]} />
           <Chair scale={[3, 3, 3]} position={[0, 0, 0]} />
           <OrbitControls enableZoom={true} minDistance={3} maxDistance={10} />
-        </Canvas> */}
+        </Canvas>
         </div>
       </div>
 
