@@ -309,7 +309,7 @@
   ],
   "images": [
     {
-      "uri": "textures/PT_FABRIC_FRONT_12672_baseColor.png"
+      "uri": "textures/custom.png"
     },
     {
       "uri": "textures/skirt_FRONT_4383_baseColor.png"

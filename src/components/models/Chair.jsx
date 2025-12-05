@@ -1,10 +1,9 @@
 import React from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Canvas } from "@react-three/fiber";
-import { Center, AccumulativeShadows, RandomizedLight, Environment, OrbitControls } from '@react-three/drei'
+import { Environment, OrbitControls } from '@react-three/drei'
 
 export function Model(props) {
-  console.log('props', props)
   const { nodes, materials } = useGLTF('/models/office_chair/Chair.gltf')
   return (
     <group {...props} dispose={null}>
@@ -41,7 +40,7 @@ export function Chair(props) {
                 autoRotate
                 autoRotateSpeed={1}
                 />
-              <Environment preset="city" />
+              <Environment preset="warehouse" background />
         </Canvas>
       </>
   )

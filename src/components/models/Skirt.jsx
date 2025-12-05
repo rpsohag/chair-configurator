@@ -1,17 +1,37 @@
 import React from 'react'
-import { useGLTF } from '@react-three/drei'
-import { Canvas } from "@react-three/fiber";
+import { useGLTF, useTexture } from '@react-three/drei'
+import { Canvas, useLoader } from "@react-three/fiber";
 import { Center, AccumulativeShadows, RandomizedLight, Environment, OrbitControls } from '@react-three/drei'
+import { TextureLoader } from 'three';
 
 function Model(props) {
   const { nodes, materials } = useGLTF('/models/skirt/Skirt.gltf')
+
+    const textures = useTexture({
+      fabric: '/images/textures/base_color.png',
+    })
+
+  
+
+    console.log(textures)
+  
+
+  
   return (
     <group {...props} dispose={null}>
       <group rotation={[-Math.PI / 2, 0, 0]} scale={0.004}>
-        <mesh geometry={nodes.Object_2.geometry} material={materials.PT_FABRIC_FRONT_12672} />
-        <mesh geometry={nodes.Object_3.geometry} material={materials.pocket_FRONT_4391} />
-        <mesh geometry={nodes.Object_4.geometry} material={materials.skirt_FRONT_4383} />
-        <mesh geometry={nodes.Object_5.geometry} material={materials['t-shirt_FRONT_4377']} />
+        <mesh geometry={nodes.Object_2.geometry} >
+          <meshStandardMaterial map={textures.fabric} />
+        </mesh>
+        <mesh geometry={nodes.Object_3.geometry} >
+          <meshStandardMaterial map={textures.fabric} />
+        </mesh>
+        <mesh geometry={nodes.Object_4.geometry}  >
+          <meshStandardMaterial map={textures.fabric} />
+        </mesh>
+        <mesh geometry={nodes.Object_5.geometry} >
+          <meshStandardMaterial map={textures.fabric} />
+        </mesh>
       </group>
     </group>
   )
